@@ -1735,6 +1735,7 @@ if (
                 .from("jobs")
                 .select("*")
                 .eq("id", jobId)
+                .eq("is_active", true)
                 .maybeSingle();
 
 
