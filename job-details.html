@@ -1262,18 +1262,21 @@ if (
 
                 }
 
+if (
+    /work\s*from\s*home|remote/i.test(
+        location + " " + jobType
+    )
+) {
 
-                if (
-                    /work\s*from\s*home|remote/i.test(
-                        location + " " + jobType
-                    )
-                ) {
+    schema.jobLocationType =
+        "TELECOMMUTE";
 
-                    schema.jobLocationType =
-                        "TELECOMMUTE";
+    schema.applicantLocationRequirements = {
+        "@type": "Country",
+        "name": "India"
+    };
 
-                }
-
+}
 
                 if (
                     job.apply_link
