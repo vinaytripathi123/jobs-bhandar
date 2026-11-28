@@ -235,24 +235,23 @@ button {
 
     overflow: hidden;
 
-    background:
-        radial-gradient(
-            circle at 15% 20%,
-            rgba(105,72,217,.12),
-            transparent 28%
-        ),
-        radial-gradient(
-            circle at 85% 25%,
-            rgba(23,59,122,.12),
-            transparent 30%
-        ),
-        linear-gradient(
-            135deg,
-            #fff,
-            #f3f6ff 58%,
-            #f8f5ff
-        );
-}
+  background:
+    radial-gradient(
+        circle at 15% 20%,
+        rgba(22,134,91,.08),
+        transparent 28%
+    ),
+    radial-gradient(
+        circle at 85% 25%,
+        rgba(23,59,122,.08),
+        transparent 30%
+    ),
+    linear-gradient(
+        135deg,
+        #ffffff,
+        #f3f7ff 58%,
+        #f2faf6
+    ); }
 
 
 
