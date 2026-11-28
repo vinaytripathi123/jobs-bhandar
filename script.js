@@ -296,6 +296,7 @@
         const title =
             job.title ||
             "Job Opportunity";
+       card.dataset.title = title;
 
         const company =
             job.company ||
@@ -1605,6 +1606,75 @@
         }
 
     }
+      /* =====================================================
+   LIVE SEARCH SUGGESTIONS
+===================================================== */
+
+function showSearchSuggestions() {
+
+    if (!searchInput || !searchSuggestions || !latestJobs) {
+        return;
+    }
+
+    const query = searchInput.value.trim().toLowerCase();
+
+    searchSuggestions.innerHTML = "";
+
+    if (query.length < 1) {
+        searchSuggestions.classList.remove("active");
+        return;
+    }
+
+    const jobCards =
+        latestJobs.querySelectorAll(".job-card");
+
+    const titles = [...new Set(
+        Array.from(jobCards)
+            .map(card => card.dataset.title || "")
+            .filter(title =>
+                title.toLowerCase().includes(query)
+            )
+    )].slice(0, 7);
+
+    if (titles.length === 0) {
+        searchSuggestions.classList.remove("active");
+        return;
+    }
+
+    titles.forEach(title => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "search-suggestion-item";
+
+        const icon = document.createElement("span");
+        icon.className = "suggestion-icon";
+        icon.textContent = "⌕";
+
+        const text = document.createElement("span");
+        text.textContent = title;
+
+        button.appendChild(icon);
+        button.appendChild(text);
+
+        button.addEventListener("click", () => {
+
+            searchInput.value = title;
+
+            searchSuggestions.innerHTML = "";
+            searchSuggestions.classList.remove("active");
+
+            performSearch();
+
+        });
+
+        searchSuggestions.appendChild(button);
+
+    });
+
+    searchSuggestions.classList.add("active");
+}
         /* =====================================================
        SEARCH EVENTS
     ===================================================== */
@@ -1637,9 +1707,11 @@
             "input",
             performSearch
         );
-
-    }
-
+       searchInput.addEventListener(
+    "input",
+    showSearchSuggestions
+);
+  }     
 
     /* =====================================================
        CATEGORY "SEE JOBS →" BUTTONS
