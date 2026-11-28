@@ -144,7 +144,7 @@ button {
     font-weight: 900;
 
     box-shadow:
-        0 9px 22px rgba(105,72,217,.22);
+0 9px 22px rgba(23,59,122,.20);
 
     transition: var(--ease);
 }
@@ -681,7 +681,7 @@ button {
     background:
         radial-gradient(
             circle,
-            rgba(105,72,217,.12),
+            rgba(22,134,91,.10),
             transparent 68%
         );
 }
