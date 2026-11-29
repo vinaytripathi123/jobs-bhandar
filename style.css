@@ -2939,3 +2939,134 @@ body {
   #contact.page-section-active {
     display: block;
   }
+/* =====================================
+   JOBSBHANDAR ABOUT SECTION
+===================================== */
+
+.about-details {
+    max-width: 900px;
+    margin: 30px auto 75px;
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(23, 59, 122, 0.07);
+    overflow: hidden;
+}
+
+.about-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 26px;
+    color: #173b7a;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+}
+
+.about-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.about-details summary span:last-child {
+    font-size: 25px;
+    transition: transform 0.25s ease;
+}
+
+.about-details[open] summary {
+    border-bottom: 1px solid #e5eaf2;
+}
+
+.about-details[open] summary span:last-child {
+    transform: rotate(45deg);
+}
+
+.about-details h3 {
+    margin: 25px 28px 10px;
+    color: #173b7a;
+    font-size: 19px;
+}
+
+.about-details p {
+    margin: 10px 28px;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.about-details p:last-child {
+    margin-bottom: 28px;
+}
+
+
+/* =====================================
+   PREMIUM FOUNDER CARD
+===================================== */
+
+.founder-card {
+    max-width: 1050px;
+    margin: 35px auto 0;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 45px;
+    align-items: center;
+    padding: 42px;
+    border: 1px solid #e5eaf2;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 16px 45px rgba(23, 59, 122, 0.09);
+}
+
+.founder-content {
+    max-width: 650px;
+}
+
+.founder-image {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.founder-label {
+    background: #eef3ff;
+    color: #173b7a;
+}
+
+@media (max-width: 768px) {
+
+    .about-details {
+        margin: 25px 0 55px;
+    }
+
+    .about-details summary {
+        padding: 18px;
+        font-size: 14px;
+    }
+
+    .about-details h3 {
+        margin-inline: 18px;
+        font-size: 17px;
+    }
+
+    .about-details p {
+        margin-inline: 18px;
+        font-size: 14px;
+    }
+
+    .founder-card {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 25px 20px;
+        text-align: center;
+    }
+
+    .founder-image {
+        width: 210px;
+        height: 210px;
+    }
+
+}
