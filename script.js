@@ -321,6 +321,11 @@
         const qualification =
             job.qualification ||
             "Not specified";
+       card.dataset.company = company;
+card.dataset.location = location;
+card.dataset.qualification = qualification;
+card.dataset.category = category;
+card.dataset.jobType = jobType;
 
         const experience =
             job.experience ||
@@ -1628,20 +1633,26 @@ function showSearchSuggestions() {
     const jobCards =
         latestJobs.querySelectorAll(".job-card");
 
-    const titles = [...new Set(
-        Array.from(jobCards)
-            .map(card => card.dataset.title || "")
-            .filter(title =>
-                title.toLowerCase().includes(query)
-            )
-    )].slice(0, 7);
+    const suggestions = [...new Set(
+    Array.from(jobCards).flatMap(card => [
+        card.dataset.title || "",
+        card.dataset.company || "",
+        card.dataset.location || "",
+        card.dataset.qualification || "",
+        card.dataset.category || "",
+        card.dataset.jobType || ""
+    ])
+    .filter(item =>
+        item.toLowerCase().includes(query)
+    )
+)].slice(0, 7);
 
-    if (titles.length === 0) {
+   if (suggestions.length === 0) {
         searchSuggestions.classList.remove("active");
         return;
     }
 
-    titles.forEach(title => {
+  suggestions.forEach(title => {
 
         const button = document.createElement("button");
 
