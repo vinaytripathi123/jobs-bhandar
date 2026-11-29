@@ -1677,6 +1677,10 @@ function showSearchSuggestions() {
             searchSuggestions.classList.remove("active");
 
             performSearch();
+           latestJobs.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+});
 
         });
 
