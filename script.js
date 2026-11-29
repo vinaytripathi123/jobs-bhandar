@@ -803,12 +803,10 @@ card.dataset.jobType = jobType;
 
 
         jobs.forEach(job => {
-
-            const normalized =
-                normalizeCategory(
-                    job.category
-                );
-
+const normalized =
+    normalizeCategory(
+        job.category + " " + (job.description || "")
+    );
 
             if (
                 normalized &&
